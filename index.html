@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭКОМАКС - строительные материалы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #111111;
+            --light-black: #222222;
+            --primary-red: #dc2626;
+            --secondary-red: #ef4444;
+            --light-red: #fecaca;
+            --primary-gray: #333333;
+            --secondary-gray: #444444;
+            --light-gray: #555555;
+            --dark-gray: #1a1a1a;
+            --text-light: #f0f0f0;
+            --text-gray: #cccccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(to right, var(--primary-black), var(--secondary-black));
+            color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--primary-gray);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+        }
+
+        nav ul li a:hover {
+            color: var(--light-red);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Основной контент */
+        main {
+            padding: 40px 0;
+            background-color: var(--primary-black);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            border: 1px solid var(--primary-gray);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-red);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            font-size: 32px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Карточки товаров */
+        .products {
+            margin-bottom: 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--secondary-black);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--primary-gray);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(220, 38, 38, 0.2);
+            border-color: var(--primary-red);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-gray);
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .product-description {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            padding: 5px 0;
+            border-bottom: 1px solid var(--primary-gray);
+            color: var(--text-gray);
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features i {
+            color: var(--secondary-red);
+            margin-right: 8px;
+        }
+
+        /* Контактная информация */
+        .contacts {
+            background-color: var(--secondary-black);
+            padding: 50px 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            border: 1px solid var(--primary-gray);
+        }
+
+        .contacts-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            background-color: var(--light-black);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--primary-gray);
+        }
+
+        .contact-info h3 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info h3 i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            color: var(--primary-red);
+            font-size: 20px;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .contact-text p {
+            color: var(--text-gray);
+        }
+
+        .map-placeholder {
+            background-color: var(--light-black);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid var(--primary-gray);
+        }
+
+        .map-placeholder h3 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .map-placeholder p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        .map-image {
+            width: 100%;
+            height: 250px;
+            background-color: var(--secondary-black);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 600;
+            border: 1px solid var(--primary-gray);
+        }
+
+        .map-image i {
+            font-size: 40px;
+            color: var(--primary-red);
+            margin-right: 15px;
+        }
+
+        /* Подвал сайта */
+        footer {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            padding: 40px 0 20px;
+            border-top: 1px solid var(--primary-gray);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary-red);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-red);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--primary-gray);
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 0;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Стили для карточек товаров */
+        .product-card {
+            position: relative;
+        }
+        
+        .product-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-red);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        /* Стили для разделителей */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: var(--primary-gray);
+            margin: 20px 0;
+        }
+        
+        .highlight {
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+        
+        /* Дополнительные стили для тёмной темы */
+        .footer-column p {
+            color: var(--text-gray);
+        }
+        
+        .contact-text p.highlight {
+            color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hard-hat"></i>
+                    ЭКО<span>МАКС</span>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="#products"><i class="fas fa-box-open"></i> Товары</a></li>
+                        <li><a href="#contacts"><i class="fas fa-address-book"></i> Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="container">
+            <!-- Герой-секция -->
+            <section class="hero">
+                <h1>Качественные строительные материалы</h1>
+                <p>Широкий ассортимент стройматериалов по доступным ценам. Гарантия качества и надежности.</p>
+                <a href="#products" class="btn">Смотреть каталог</a>
+            </section>
+
+            <!-- Карточки товаров -->
+            <section class="products" id="products">
+                <h2 class="section-title">Наши товары</h2>
+                <div class="products-grid">
+                    <!-- Карточка товара 1 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=95b7ffb0bb1bcc5436ed5bb77afebc053135ecef-5221486-images-thumbs&n=13" alt="Цемент">
+                        <div class="product-content">
+                            <h3 class="product-title">Цемент</h3>
+                            <p>Высококачественный цемент для строительных и отделочных работ. Доступны различные марки.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Марки М400, М500</li>
+                                <li><i class="fas fa-check"></i> Фасовка 25кг и 50кг</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Карточка товара 2 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=68094f143145c4107cfafdf79bacea83a4ea3b6b-10250346-images-thumbs&n=13" alt="Кирпич строительный">
+                        <div class="product-content">
+                            <h3 class="product-title">Кирпич строительный</h3>
+                            <p>Красный керамический кирпич для кладки стен и перегородок. Высокая прочность.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Полнотелый и пустотелый</li>
+                                <li><i class="fas fa-check"></i> Морозостойкость F50</li>
+                                <li><i class="fas fa-check"></i> Прочность М150</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Карточка товара 3 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=0b89bff6ada415357427d85640e87c3b1c2db9e0-9147982-images-thumbs&n=13" alt="Пеноблок">
+                        <div class="product-content">
+                            <h3 class="product-title">Пеноблок</h3>
+                            <p>Пенобетонные блоки для возведения стен. Отличная теплоизоляция и звукоизоляция.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Размер 600x300x200 мм</li>
+                                <li><i class="fas fa-check"></i> Плотность D600, D800</li>
+                                <li><i class="fas fa-check"></i> Низкая теплопроводность</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Карточка товара 4 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=3d67b4ac68ffd3d3899bcff4dc25ab4cd3daa795-4580567-images-thumbs&n=13" alt="Профильная труба">
+                        <div class="product-content">
+                            <h3 class="product-title">Профильная труба</h3>
+                            <p>Стальные профильные трубы для каркасов, ограждений и строительных конструкций.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Сечения 20x20 до 100x100 мм</li>
+                                <li><i class="fas fa-check"></i> Толщина стенки 1.5-4 мм</li>
+                                <li><i class="fas fa-check"></i> Оцинкованные и черные</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка товара 5 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=a97ee388d749cb6c30f39ede9cf08d33efd4c4f9-13013551-images-thumbs&n=13" alt="Стальная арматура">
+                        <div class="product-content">
+                            <h3 class="product-title">Стальная арматура</h3>
+                            <p>Арматура строительная для армирования бетонных конструкций. Различные диаметры.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Диаметры 6-32 мм</li>
+                                <li><i class="fas fa-check"></i> Классы А1, А3</li>
+                                <li><i class="fas fa-check"></i> Резка по размерам</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка товара 6 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=a4b977ebdd32d49f741c4fdced9bd7d37fa74105-4768242-images-thumbs&n=13" alt="Металлический уголок">
+                        <div class="product-content">
+                            <h3 class="product-title">Металлический уголок</h3>
+                            <p>Стальной уголок для каркасов, опор и усиления строительных конструкций.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Размеры 25x25 до 100x100 мм</li>
+                                <li><i class="fas fa-check"></i> Толщина 3-10 мм</li>
+                                <li><i class="fas fa-check"></i> Оцинкованные и черные</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка товара 7 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=6687bbfaa7a6176f04e9eb5ee1113c44e6286d74-16336826-images-thumbs&n=13" alt="Шифер">
+                        <div class="product-content">
+                            <h3 class="product-title">Шифер</h3>
+                            <p>Асбестоцементные листы для кровли и обшивки. Классический и еврошифер.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Стандартный 8-волновой</li>
+                                <li><i class="fas fa-check"></i> Размер 1750x1130 мм</li>
+                                <li><i class="fas fa-check"></i> Серый и окрашенный</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка товара 8 -->
+                    <div class="product-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=e3d0e0c955f675a9446845ecdc9461698c578c67-5274458-images-thumbs&n=13" alt="Бетонные кольца">
+                        <div class="product-content">
+                            <h3 class="product-title">Бетонные кольца</h3>
+                            <p>Железобетонные кольца для колодцев, канализации и дренажных систем.</p>
+                            <hr>
+                            <ul class="product-features">
+                                <li><i class="fas fa-check"></i> Диаметры 1-2 метра</li>
+                                <li><i class="fas fa-check"></i> Высота 0.5-1 метр</li>
+                                <li><i class="fas fa-check"></i> С крышками и дном</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Контактная информация -->
+            <section class="contacts" id="contacts">
+                <h2 class="section-title">Контакты</h2>
+                <div class="contacts-content">
+                    <div class="contact-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Наш адрес</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-location-dot"></i>
+                            <div class="contact-text">
+                                <h4>ЭКОМАКС - центральный склад</h4>
+                                <p>г. Курск, ул. Гремяченская 10</p>
+                                <p>Складской комплекс</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <p class="highlight">+7 904 528-88-70</p>
+                                <p>Прием заказов и консультации</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p class="highlight">malyurka@mail.ru</p>
+                                <p>Для заявок и сотрудничества</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+                <div class="footer-column">
+                    <h3>Категории товаров</h3>
+                    <ul>
+                        <li><a href="#">Цемент</a></li>
+                        <li><a href="#">Кирпич строительный</a></li>
+                        <li><a href="#">Пеноблок</a></li>
+                        <li><a href="#">Профильная труба</a></li>
+                        <li><a href="#">Стальная арматура</a></li>
+                        <li><a href="#">Металлический уголок</a></li>
+                        <li><a href="#">Шифер</a></li>
+                        <li><a href="#">Бетонные кольца</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 ЭКОМАКС. Все права защищены.</p>
+                <p>Сайт носит сугубо информационный характер и не является публичной офертой, определяемой Статьей 437 (2) ГК РФ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav ul');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Обработка нажатия кнопок "Узнать цену"
+        const priceButtons = document.querySelectorAll('.product-card .btn');
+        
+        priceButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+                const productPrice = this.closest('.product-card').querySelector('.product-price').textContent;
+                
+                alert(`Для получения точной цены на "${productTitle}" ${productPrice} позвоните по телефону 8 (951) 314-15-74 или напишите на Eko-makx@yandex.ru`);
+                
+                // Анимация кнопки
+                const originalText = this.textContent;
+                this.textContent = 'Запрос отправлен!';
+                this.style.backgroundColor = '#111111';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.backgroundColor = '';
+                }, 1500);
+            });
+        });
+        
+        // Адаптивность меню
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                nav.style.display = 'flex';
+            } else {
+                nav.style.display = 'none';
+            }
+        });
+        
+        // Инициализация меню на мобильных устройствах
+        if (window.innerWidth <= 768) {
+            nav.style.display = 'none';
+        }
+        
+        // Плавная прокрутка
+        document.querySelectorAll('nav ul li a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Закрытие мобильного меню после клика
+                        if (window.innerWidth <= 768) {
+                            nav.style.display = 'none';
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
